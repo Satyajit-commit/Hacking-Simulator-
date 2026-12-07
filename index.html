@@ -1,0 +1,97 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hacking Simulator</title>
+
+    <style>
+        body {
+            background-color: #001a00;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 20px;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        #terminal {
+            margin-top: 30px;
+        }
+
+        .message {
+            margin: 15px 0;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .dots {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>HACKING TERMINAL v1.0</h2>
+
+    <div id="terminal"></div>
+
+    <script>
+
+        const messages = [
+            "Initializing hacking",
+            "Reading your files",
+            "Password files detected",
+            "Sending all passwords and personal files to server",
+            "Cleaning up"
+        ];
+
+        const terminal = document.getElementById("terminal");
+
+        let index = 0;
+
+        function showMessage() {
+
+            if (index >= messages.length) {
+                terminal.innerHTML +=
+                    "<div class='message'>Process completed successfully!</div>";
+                return;
+            }
+
+            let line = document.createElement("div");
+
+            line.className = "message";
+
+            line.innerHTML =
+                messages[index] +
+                "<span class='dots'>...</span>";
+
+            terminal.appendChild(line);
+
+            index++;
+
+            // Random delay between 1 and 7 seconds
+            let delay = Math.floor(Math.random() * 6000) + 1000;
+
+            setTimeout(showMessage, delay);
+        }
+
+        showMessage();
+
+    </script>
+
+</body>
+</html>
+```
